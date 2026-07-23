@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.5.10] - 2026-07-23
+
+Intent Capture now keeps generated intent and stakeholder claims grounded in the user's description, confirmed answers, workflow-selected scope, or explicitly registered memory. Unsupported content is omitted, elicited, or surfaced as a human-owned assumption instead of being presented as fact. **Upgrade:** re-copy your `dist/<harness>/` shell into the project so the updated stage, Product Lead reviewer contract, and `claim-sources` sensor are installed.
+
+* `intent-capture-questions.md` now records a `## Sources` register and asks explicitly about stakeholders, decision authority, communication needs, and whether the workflow-selected scope matches the intended product boundary.
+* `intent-statement.md` and `stakeholder-map.md` now require inline source tags plus `## Assumptions & Open Questions`; unselected answer options cannot become inferred requirements or exclusions.
+* Retained assumptions require a structured accept-or-follow-up decision before Product Lead review and the approval gate. Accepted assumptions remain labeled as assumptions downstream.
+* The new advisory `claim-sources` sensor checks every existing Intent Capture deliverable on each stage write, rejecting untagged or unresolved claims, misplaced assumptions, stale assumption confirmations, and missing source registers while excluding reviewer-added `## Review` content.
+* Approval & Handoff now declares `stakeholder-map` as a required consumed artifact, making the dependency visible to graph and upstream-coverage checks.
+
 ## [2.5.9] - 2026-07-23
 
 Codex compaction no longer fails with `error: hook returned invalid PostCompact hook JSON output` on every compaction. Codex's PostCompact event cannot carry context by schema; AI-DLC now relies on Codex's compact-source `SessionStart` event to restore workflow context through the schema-supported `additionalContext` field. The minimum Codex CLI version is now 0.145.0 because earlier releases defer that hook until the next turn after a mid-turn auto-compaction, allowing one continuation without the restored workflow mission. **Upgrade:** upgrade Codex CLI to >= 0.145.0, then re-copy `dist/codex/` into the project; the leftover `post_compact` trust entry in `$CODEX_HOME/config.toml` is harmless and may be deleted.
